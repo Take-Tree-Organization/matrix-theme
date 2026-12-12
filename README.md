@@ -140,7 +140,7 @@ Override colors in `settings.json`:
 | **YAML** | ⚡ Complete | Keys, anchors/aliases, strings |
 | **TOML** | ⚡ Complete | Tables, arrays, keys |
 | **GraphQL** | ⚡ Complete | Types, queries/mutations, fields, directives |
-| **Protobuf** | ⚡ Complete | Messages/services, fields, keywords |
+| **Protobuf** | 🟢 Complete | Messages/services, fields, keywords |
 
 ---
 
