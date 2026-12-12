@@ -1,7 +1,7 @@
 {
 	"name": "matrix-theme",
 	"displayName": "Matrix Theme",
-	"description": "A Visual Studio Code color theme inspired by \"The Matrix\" film — deep blacks, terminal greens, and authentic hacker aesthetic. Complete modern rewrite with semantic highlighting, AI/Chat integration, notebook support, testing UI, and full VS Code 1.80+ compatibility.",
+	"description": "A Visual Studio Code color theme inspired by \"The Matrix\" film — phosphorescent green #00ff41, 6-level bracket rainbow, 687+ workbench colors, 95 tokenColor rules, semantic highlighting, complete Kilo Code AI integration (yellow #faf74f, blue #007fd4), notebooks, testing, WCAG accessible. Zero deps. v1.2.0",
 	"homepage": "https://github.com/Take-Tree-Organization/matrix-theme#readme",
 	"publisher": "Take-Tree-Organization",
 	"icon": "images/icon.png",
@@ -25,7 +25,14 @@
 		"syntax-highlighting",
 		"semantic-tokens",
 		"ai-chat",
-		"copilot"
+		"copilot",
+		"kilo",
+		"kilocode",
+		"notebook",
+		"testing",
+		"accessibility",
+		"wcag",
+		"vs-code"
 	],
 	"engines": {
 		"vscode": "^1.80.0"

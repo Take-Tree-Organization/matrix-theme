@@ -1,6 +1,6 @@
 # Matrix Theme
 
-> **Personal fork** of the original [Matrix Theme](https://github.com/UstymUkhman/matrix-theme) by [Ustym Ukhman](https://github.com/UstymUkhman). This fork is a complete rewrite for the modern VS Code ecosystem (1.80+), including first-class support for AI-assisted editors like **Kilo**, **Cursor**, and **GitHub Copilot**. The preview screenshots below are from the original fork by Ustym Ukhman — preserved to showcase the authentic Matrix aesthetic that made this theme iconic.
+> **Personal fork** of the original [Matrix Theme](https://github.com/UstymUkhman/matrix-theme) by [Ustym Ukhman](https://github.com/UstymUkhman). This fork is a **complete ground-up rewrite** for the modern VS Code ecosystem (1.80+), including first-class support for AI-assisted editors like **Kilo**, **Cursor**, and **GitHub Copilot**. The preview screenshots below are from the original fork by Ustym Ukhman — preserved to showcase the authentic Matrix aesthetic that made this theme iconic.
 
 ![Matrix Theme Preview](images/project.jpg)
 ![Matrix Theme Languages](images/languages.jpg)
@@ -17,7 +17,7 @@ This fork is a **ground-up rewrite** targeting modern VS Code (1.80+) and AI-fir
 
 | Area | Coverage |
 |------|----------|
-| **Workbench** | 687 color definitions — every modern surface |
+| **Workbench** | 687+ color definitions — every modern surface |
 | **Syntax** | 95 tokenColor rules (zero duplicates) + full semantic highlighting |
 | **AI/Chat** | Copilot, Kilo, Cursor, Inline Chat, Interactive Sessions |
 | **Notebooks** | Jupyter & VS Code: cells, toolbars, outputs, status bars |
@@ -25,12 +25,13 @@ This fork is a **ground-up rewrite** targeting modern VS Code (1.80+) and AI-fir
 | **Terminal** | Complete ANSI 16-color palette, Matrix-optimized |
 | **Accessibility** | WCAG-compliant contrast, focus indicators, non-opaque selections |
 | **Architecture** | Zero dependencies, zero telemetry, zero network calls — pure JSON |
+| **Background Animation** | Optional Matrix Rain Background extension (separate install) |
 
 ---
 
 ## Features
 
-### Complete Workbench Theming (687 Colors)
+### Complete Workbench Theming (687+ Colors)
 Every VS Code 1.80+ surface is themed: Activity Bar (modern + classic), Side Bar, Editor Groups, Tabs (modern + classic), Terminal, Panels, Status Bar, Command Center, Notifications, Diff/Merge, Search, Profiles, Window borders, Welcome page, Walkthrough.
 
 ### Semantic Highlighting (Enabled by Default)
@@ -40,7 +41,16 @@ Full `semanticTokenColors` for types, variables, functions, keywords, plus custo
 - GitHub Copilot Chat (`chat.*`, `chatWidget.*`)
 - Inline Chat diff colors (`inlineChat.*`)
 - Interactive Sessions (`interactiveSession.*`, `interactiveSessionView.*`)
-- Compatible with Kilo, Cursor, VS Code Insiders, GitHub Codespaces
+- Compatible with **Kilo**, **Cursor**, **VS Code Insiders**, **GitHub Codespaces**
+
+### Kilo Code AI Assistant Integration (Complete)
+- **Chat System**: `chat.*`, `chatWidget.*`, `chat.slashCommand*` — Full theming for Kilo chat panels
+- **Agent System**: `chat.agentIconForeground: #faf74f` (Kilo yellow), `chat.agentNameForeground: #00ff41`
+- **Inline Chat**: `inlineChat.*` — Diff colors with Matrix green
+- **Interactive Sessions**: `interactiveSession.*`, `interactiveSessionView.*` — Full theming
+- **Reasoning/Tool Cards**: State-based colors (running/cyan, done/green, interrupted/orange, error/red)
+- **Code Blocks**: Matrix borders `#00ff4140`, background `#050505`
+- **Kilo Webviews**: All 6 panels (Chat, Diff Viewer, Virtual Diff, Agent Manager, Marketplace, KiloClaw)
 
 ### Notebook Support
 Jupyter & VS Code notebooks: cells, toolbars, status bars, outputs, scrollbars, symbol highlights.
@@ -53,6 +63,14 @@ All 16 ANSI colors optimized for Matrix green workflow.
 
 ### Accessibility
 High contrast borders (`contrastBorder`, `contrastActiveBorder`), focus indicators (`focusBorder`, `list.focusOutline`), non-opaque selection colors, properly styled disabled states.
+
+### Matrix Rain Background (Optional Companion)
+Install the companion **Matrix Rain Background** extension for an authentic film-accurate digital rain animation behind your code:
+- **Stationary glyph grid** with wave-of-illumination model (film-accurate)
+- **Katakana + Latin + Symbols** character set
+- **Exponential decay trails** with wave-of-illumination
+- Configurable speed, density, opacity, color, font size
+- `Ctrl+Shift+P` → **Matrix Rain Background: Toggle**
 
 ---
 
@@ -67,7 +85,7 @@ High contrast borders (`contrastBorder`, `contrastActiveBorder`), focus indicato
 
 ### From VSIX (Manual)
 ```bash
-code --install-extension matrix-theme-1.1.0.vsix
+code --install-extension matrix-theme-1.2.0.vsix
 ```
 
 ### From Source (Development)
@@ -76,8 +94,14 @@ git clone https://github.com/Take-Tree-Organization/matrix-theme.git
 cd matrix-theme
 npm install -g @vscode/vsce
 vsce package
-code --install-extension matrix-theme-1.1.0.vsix
+code --install-extension matrix-theme-1.2.0.vsix
 ```
+
+### Companion: Matrix Rain Background (Optional)
+```bash
+code --install-extension take-tree-organization.matrix-rain-background
+```
+Then enable via `Ctrl+Shift+P` → **Matrix Rain Background: Enable** and restart VS Code.
 
 ---
 
@@ -108,10 +132,10 @@ Override colors in `settings.json`:
   "editor.tokenColorCustomizations": {
     "[Matrix]": {
       "comments": "#004400",
-      "keywords": "#88ff88",
-      "functions": "#00cc00",
-      "strings": "#88ff88",
-      "numbers": "#88ff88"
+      "keywords": "#33ff77",
+      "functions": "#00ff41",
+      "strings": "#33ff77",
+      "numbers": "#33ff77"
     }
   }
 }
@@ -171,7 +195,7 @@ Open in VS Code → Press `F5` → New window loads with theme active.
 ### Package
 ```bash
 vsce package
-# Creates matrix-theme-1.1.0.vsix
+# Creates matrix-theme-1.2.0.vsix
 ```
 
 ### Lint
@@ -211,21 +235,43 @@ matrix-theme/
 
 ## Color Palette Reference
 
+### Authentic Matrix Film Colors (Phosphorescent Green)
+
 | Role | Hex | Usage |
 |------|-----|-------|
-| **Background (deep)** | `#000000` | Editor, panels, title bar, status bar |
-| **Background (elevated)** | `#080808` | Side bar, tab inactive, hover states |
-| **Background (surface)** | `#0c0c0c` | Editor background, input fields |
-| **Background (chat surface)** | `#101010` | Chat, inline chat, interactive sessions |
-| **Primary Green** | `#00cc00` | Active elements, links, borders, keywords |
-| **Bright Green** | `#88ff88` | Functions, strings, numbers, operators |
-| **Light Green** | `#bbffbb` | Headings, classes, types, selections |
-| **Brightest Green** | `#ddffdd` | Cursors, active tab text, highlights |
-| **Dim Green** | `#006600` | Inactive elements, line numbers, comments |
-| **Dark Green** | `#003300` | Selections, highlights, borders |
-| **Red (Error)** | `#b40000` | Errors, deletions, critical |
-| **Yellow (Warning)** | `#cccc00` | Warnings, modified |
-| **Blue (Info)** | `#003fff` | Info, links (terminal) |
+| **Matrix Void** | `#000000` | Deep black, editor void |
+| **Matrix Deep** | `#050505` | Editor background |
+| **Matrix Surface** | `#0a0a0a` | Side bar, elevated surfaces |
+| **Matrix Elevated** | `#001100` | Active tabs, focused elements |
+| **Matrix Selection** | `#003300` | Selections, highlights |
+| **Matrix Dim Green** | `#004400` | Comments, inactive |
+| **Matrix Dark Green** | `#006600` | Line numbers, borders |
+| **Matrix Phosphorescent** | `#00ff41` | **Primary** — Phosphorescent green (film-exact) |
+| **Matrix Bright** | `#33ff77` | Functions, keywords |
+| **Matrix Lighter** | `#66ff99` | Selections, highlights |
+| **Matrix Lightest** | `#99ffcc` | Types, classes |
+| **Matrix Pale** | `#ccffe6` | Subtle highlights |
+| **Matrix Palest** | `#e6fff2` | Faintest highlights |
+
+### Kilo Code Integration Colors
+
+| Role | Hex | Usage |
+|------|-----|-------|
+| **Kilo Brand Yellow** | `#faf74f` | Primary brand, agent icons |
+| **Kilo Brand Yellow Hover** | `#fbf86f` | Hover states |
+| **Kilo Blue** | `#007acc` / `#007fd4` | Interactive, links |
+| **Kilo Success Green** | `#89d185` | Done, success |
+| **Kilo Warning Orange** | `#cca700` | Interrupted, warnings |
+| **Kilo Error Red** | `#f48771` | Errors, failures |
+| **Kilo Info Cyan** | `#3794ff` | Info, links |
+
+### Semantic Colors
+
+| Role | Hex | Usage |
+|------|-----|-------|
+| **Red (Error)** | `#f48771` | Errors, deletions, critical |
+| **Yellow (Warning)** | `#cca700` | Warnings, modified |
+| **Blue (Info)** | `#3794ff` | Info, links |
 | **Magenta** | `#880088` | Special keywords, regex |
 | **Cyan** | `#008888` | Types, interfaces (terminal) |
 
@@ -254,7 +300,8 @@ matrix-theme/
 | Role | Author |
 |------|--------|
 | **Original Theme Creator** | [Ustym Ukhman](https://github.com/UstymUkhman) — [UstymUkhman/matrix-theme](https://github.com/UstymUkhman/matrix-theme) |
-| **Fork Maintainer & v1.1.0 Rewrite** | [Take-Tree-Organization](https://github.com/Take-Tree-Organization) — Personal fork for modern VS Code |
+| **Fork Maintainer & v1.2.0 Rewrite** | [Take-Tree-Organization](https://github.com/Take-Tree-Organization) |
+| **Kilo Code Integration Reference** | [Kilo-Org/kilocode](https://github.com/Kilo-Org/kilocode) |
 | **Inspiration** | *The Matrix* (1999) — Warner Bros. / Wachowskis |
 
 **Preview images** (`project.jpg`, `languages.jpg`, `icon.png`) originate from the original fork by Ustym Ukhman and are preserved as a tribute to the theme's heritage.
@@ -270,8 +317,10 @@ matrix-theme/
 ## Links
 
 - **Repository**: [github.com/Take-Tree-Organization/matrix-theme](https://github.com/Take-Tree-Organization/matrix-theme)
+- **Marketplace**: [Take-Tree-Organization.matrix-theme](https://marketplace.visualstudio.com/items?itemName=Take-Tree-Organization.matrix-theme)
 - **Issues**: [Report a bug / Request a feature](https://github.com/Take-Tree-Organization/matrix-theme/issues)
 - **Changelog**: [CHANGELOG.md](CHANGELOG.md)
 - **Original Repo**: [github.com/UstymUkhman/matrix-theme](https://github.com/UstymUkhman/matrix-theme)
 - **Issue notifying original author**: [#5](https://github.com/UstymUkhman/matrix-theme/issues/5)
 - **Discord Webhook Bot**: [ByteStalker00/github-discord-webhook](https://github.com/ByteStalker00/github-discord-webhook) — Org activity → Discord
+- **Matrix Rain Background**: [Take-Tree-Organization/matrix-rain-background](https://github.com/Take-Tree-Organization/matrix-rain-background) — Authentic film-accurate rain animation
