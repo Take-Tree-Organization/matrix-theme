@@ -6,18 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ---
 
-## [1.1.2] - 2026-12-12
+## [1.1.3] - 2026-12-12
 
-### Added
-- **Matrix Live View Integration** — Added `PercivalRoberts.matrix-live-view` to `extensionDependencies` for animated split-screen Matrix rain companion
-- **Keywords** — Added `matrix-live-view`, `animation` for Marketplace discoverability
-- **Description** — Updated to mention Matrix Live View compatibility
+### Removed
+- **Matrix Live View Integration** — Removed `PercivalRoberts.matrix-live-view` from `extensionDependencies` (was v0.0.1, basic implementation with command bug)
+- **Keywords** — Removed `matrix-live-view`, `animation`
 
 ### Changed
-- **Version** — Bumped to `1.1.2`
-- **Extension Dependencies** — Added `PercivalRoberts.matrix-live-view` to `extensionDependencies` for animated split-screen Matrix rain companion
-- **Keywords** — Added `matrix-live-view`, `animation` for better discoverability
-- **Description** — Updated to highlight Matrix Live View compatibility
+- **Version** — Bumped to `1.1.3`
+- **Description** — Reverted to focus on core theme excellence
+- **Extension Dependencies** — Kept only Material icon themes (`PKief.material-icon-theme`, `AtomMaterial.a-file-icon-vscode`)
 
 ---
 
