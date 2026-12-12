@@ -1,0 +1,69 @@
+{
+	"name": "matrix-theme",
+	"displayName": "Matrix Theme",
+	"description": "A Visual Studio Code color theme inspired by \"The Matrix\" film — deep blacks, terminal greens, and authentic hacker aesthetic. Complete modern rewrite with semantic highlighting, AI/Chat integration, notebook support, testing UI, and full VS Code 1.80+ compatibility.",
+	"homepage": "https://github.com/Take-Tree-Organization/matrix-theme#readme",
+	"publisher": "Take-Tree-Organization",
+	"icon": "images/icon.png",
+	"version": "1.1.0",
+	"license": "MIT",
+	"categories": [
+		"Themes"
+	],
+	"keywords": [
+		"dark",
+		"theme",
+		"themes",
+		"dark-theme",
+		"color-theme",
+		"matrix",
+		"black",
+		"green",
+		"fork",
+		"hacker",
+		"terminal",
+		"syntax-highlighting",
+		"semantic-tokens",
+		"ai-chat",
+		"copilot"
+	],
+	"engines": {
+		"vscode": "^1.80.0"
+	},
+	"galleryBanner": {
+		"color": "#0c0c0c",
+		"theme": "dark"
+	},
+	"scripts": {
+		"publish": "vsce publish",
+		"package": "vsce package",
+		"lint": "node -e \"const fs=require('fs'); JSON.parse(fs.readFileSync('themes/Matrix-color-theme.json')); console.log('Theme JSON valid')\""
+	},
+	"author": {
+		"name": "Ustym Ukhman (original), Take-Tree-Organization (fork maintainer)",
+		"email": "ustym.ukhman@gmail.com",
+		"url": "https://github.com/UstymUkhman/"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/Take-Tree-Organization/matrix-theme"
+	},
+	"bugs": {
+		"url": "https://github.com/Take-Tree-Organization/matrix-theme/issues",
+		"email": "ustym.ukhman@gmail.com"
+	},
+	"contributes": {
+		"themes": [
+			{
+				"label": "Matrix",
+				"uiTheme": "vs-dark",
+				"path": "./themes/Matrix-color-theme.json"
+			}
+		]
+	},
+	"__metadata": {
+		"installedTimestamp": 1797029785745,
+		"targetPlatform": "undefined",
+		"size": 1414094
+	}
+}

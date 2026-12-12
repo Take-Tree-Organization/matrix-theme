@@ -1,0 +1,277 @@
+# Matrix Theme
+
+> **Personal fork** of the original [Matrix Theme](https://github.com/UstymUkhman/matrix-theme) by [Ustym Ukhman](https://github.com/UstymUkhman). This fork is a complete rewrite for the modern VS Code ecosystem (1.80+), including first-class support for AI-assisted editors like **Kilo**, **Cursor**, and **GitHub Copilot**. The preview screenshots below are from the original fork by Ustym Ukhman — preserved to showcase the authentic Matrix aesthetic that made this theme iconic.
+
+![Matrix Theme Preview](images/project.jpg)
+![Matrix Theme Languages](images/languages.jpg)
+
+*The images above originate from the original fork by Ustym Ukhman and are retained as a tribute to the theme's heritage.*
+
+---
+
+## About This Fork
+
+Matrix Theme began as an excellent dark color theme by Ustym Ukhman, capturing the iconic green-on-black terminal aesthetic from *The Matrix* (1999). While the original was solid, VS Code 1.80+ introduced entirely new UI surfaces — Modern Tabs, Chat/Copilot integration, Notebooks, Testing Explorer, Profiles, Command Center — that the original didn't cover.
+
+This fork is a **ground-up rewrite** targeting modern VS Code (1.80+) and AI-first editors (Kilo, Cursor, Copilot):
+
+| Area | Coverage |
+|------|----------|
+| **Workbench** | 687 color definitions — every modern surface |
+| **Syntax** | 95 tokenColor rules (zero duplicates) + full semantic highlighting |
+| **AI/Chat** | Copilot, Kilo, Cursor, Inline Chat, Interactive Sessions |
+| **Notebooks** | Jupyter & VS Code: cells, toolbars, outputs, status bars |
+| **Testing** | Test Explorer, Peek views, run actions, message colors |
+| **Terminal** | Complete ANSI 16-color palette, Matrix-optimized |
+| **Accessibility** | WCAG-compliant contrast, focus indicators, non-opaque selections |
+| **Architecture** | Zero dependencies, zero telemetry, zero network calls — pure JSON |
+
+---
+
+## Features
+
+### Complete Workbench Theming (687 Colors)
+Every VS Code 1.80+ surface is themed: Activity Bar (modern + classic), Side Bar, Editor Groups, Tabs (modern + classic), Terminal, Panels, Status Bar, Command Center, Notifications, Diff/Merge, Search, Profiles, Window borders, Welcome page, Walkthrough.
+
+### Semantic Highlighting (Enabled by Default)
+Full `semanticTokenColors` for types, variables, functions, keywords, plus custom mappings for declarations vs calls, readonly variables, and more.
+
+### AI/Chat Integration (First-Class)
+- GitHub Copilot Chat (`chat.*`, `chatWidget.*`)
+- Inline Chat diff colors (`inlineChat.*`)
+- Interactive Sessions (`interactiveSession.*`, `interactiveSessionView.*`)
+- Compatible with Kilo, Cursor, VS Code Insiders, GitHub Codespaces
+
+### Notebook Support
+Jupyter & VS Code notebooks: cells, toolbars, status bars, outputs, scrollbars, symbol highlights.
+
+### Testing UI
+Test Explorer, Peek views, run actions, message colors, status icons.
+
+### Terminal (Complete ANSI Palette)
+All 16 ANSI colors optimized for Matrix green workflow.
+
+### Accessibility
+High contrast borders (`contrastBorder`, `contrastActiveBorder`), focus indicators (`focusBorder`, `list.focusOutline`), non-opaque selection colors, properly styled disabled states.
+
+---
+
+## Installation
+
+### From VS Code Marketplace (Recommended)
+1. Open **Extensions** (`Ctrl+Shift+X` / `Cmd+Shift+X`)
+2. Search **Matrix Theme**
+3. Click **Install**
+4. Open **Color Theme** picker (`Ctrl+K Ctrl+T` / `Cmd+K Cmd+T`)
+5. Select **Matrix**
+
+### From VSIX (Manual)
+```bash
+code --install-extension matrix-theme-1.1.0.vsix
+```
+
+### From Source (Development)
+```bash
+git clone https://github.com/Take-Tree-Organization/matrix-theme.git
+cd matrix-theme
+npm install -g @vscode/vsce
+vsce package
+code --install-extension matrix-theme-1.1.0.vsix
+```
+
+---
+
+## Screenshots
+
+| Editor | Terminal | Side Bar | Command Palette |
+|--------|----------|----------|-----------------|
+| ![Editor](images/project.jpg) | ![Terminal](images/languages.jpg) | *Side Bar* | *Command Center* |
+
+*Screenshots are from the original fork by Ustym Ukhman.*
+
+---
+
+## Customization
+
+Override colors in `settings.json`:
+
+```json
+{
+  "workbench.colorCustomizations": {
+    "[Matrix]": {
+      "editor.background": "#000000",
+      "activityBar.background": "#000000",
+      "statusBar.background": "#000000",
+      "tab.activeBackground": "#000000"
+    }
+  },
+  "editor.tokenColorCustomizations": {
+    "[Matrix]": {
+      "comments": "#004400",
+      "keywords": "#88ff88",
+      "functions": "#00cc00",
+      "strings": "#88ff88",
+      "numbers": "#88ff88"
+    }
+  }
+}
+```
+
+---
+
+## Supported Languages (Syntax Highlighting)
+
+| Language | Status | Highlights |
+|----------|--------|------------|
+| **TypeScript / JavaScript** | ✅ Complete | Semantic tokens, JSX/TSX, JSDoc, decorators, JSX tags/attributes |
+| **Python** | ✅ Complete | Decorators, type hints, f-strings, `self`/`cls`, interpolated strings |
+| **Go** | ✅ Complete | Packages, error handling |
+| **Rust** | ✅ Complete | Macros, attributes, lifetimes, derive/macro attributes |
+| **C / C++** | ✅ Complete | Preprocessor, templates, namespaces |
+| **C#** | ✅ Complete | Attributes, LINQ, async/await, nullable, using directives |
+| **Java** | ✅ Complete | Annotations, generics, imports |
+| **HTML / XML** | ✅ Complete | Tags, attributes, entities |
+| **CSS / SCSS / Less / Stylus / PostCSS** | ✅ Complete | Properties, values, functions |
+| **JSON / JSONC** | ✅ Complete | Nested keys (8 levels) |
+| **Markdown / MDX** | ✅ Complete | Headings, code, tables, links, blockquotes, separators |
+| **Shell (Bash, PowerShell, Fish)** | ✅ Complete | Commands, variables, pipes, keywords |
+| **SQL** | ⚡ Complete | Keywords, functions, data types |
+| **Dockerfile** | ⚡ Complete | Instructions, args/env, strings |
+| **YAML** | ⚡ Complete | Keys, anchors/aliases, strings |
+| **TOML** | ⚡ Complete | Tables, arrays, keys |
+| **GraphQL** | ⚡ Complete | Types, queries/mutations, fields, directives |
+| **Protobuf** | ⚡ Complete | Messages/services, fields, keywords |
+
+---
+
+## Requirements
+
+- **Visual Studio Code** ≥ 1.80.0
+- **Kilo** / **Cursor** / **VS Code Insiders** / **GitHub Codespaces** — fully compatible
+
+---
+
+## Development
+
+### Prerequisites
+- Node.js ≥ 18
+- VS Code (≥ 1.80.0)
+- `@vscode/vsce` for packaging/publishing
+
+### Setup
+```bash
+git clone https://github.com/Take-Tree-Organization/matrix-theme.git
+cd matrix-theme
+npm install -g @vscode/vsce
+```
+
+### Run Extension Host (F5)
+Open in VS Code → Press `F5` → New window loads with theme active.
+
+### Package
+```bash
+vsce package
+# Creates matrix-theme-1.1.0.vsix
+```
+
+### Lint
+```bash
+npm run lint
+# Validates theme JSON syntax
+```
+
+### Publish
+```bash
+vsce login Take-Tree-Organization
+vsce publish
+```
+
+---
+
+## Project Structure
+
+```
+matrix-theme/
+├── .vscode/
+│   └── launch.json          # Extension development launch config
+├── images/
+│   ├── icon.png             # Marketplace icon (128×128)
+│   ├── project.jpg          # Editor preview (from original fork)
+│   └── languages.jpg        # Multi-language preview (from original fork)
+├── themes/
+│   └── Matrix-color-theme.json  # Complete theme definition (687 colors + 95 rules)
+├── .vscodeignore            # Files excluded from .vsix
+├── CHANGELOG.md             # Version history (Keep a Changelog format)
+├── LICENSE                  # MIT License
+├── package.json             # Extension manifest
+└── README.md                # This file
+```
+
+---
+
+## Color Palette Reference
+
+| Role | Hex | Usage |
+|------|-----|-------|
+| **Background (deep)** | `#000000` | Editor, panels, title bar, status bar |
+| **Background (elevated)** | `#080808` | Side bar, tab inactive, hover states |
+| **Background (surface)** | `#0c0c0c` | Editor background, input fields |
+| **Background (chat surface)** | `#101010` | Chat, inline chat, interactive sessions |
+| **Primary Green** | `#00cc00` | Active elements, links, borders, keywords |
+| **Bright Green** | `#88ff88` | Functions, strings, numbers, operators |
+| **Light Green** | `#bbffbb` | Headings, classes, types, selections |
+| **Brightest Green** | `#ddffdd` | Cursors, active tab text, highlights |
+| **Dim Green** | `#006600` | Inactive elements, line numbers, comments |
+| **Dark Green** | `#003300` | Selections, highlights, borders |
+| **Red (Error)** | `#b40000` | Errors, deletions, critical |
+| **Yellow (Warning)** | `#cccc00` | Warnings, modified |
+| **Blue (Info)** | `#003fff` | Info, links (terminal) |
+| **Magenta** | `#880088` | Special keywords, regex |
+| **Cyan** | `#008888` | Types, interfaces (terminal) |
+
+---
+
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-change`)
+3. Make changes to `themes/Matrix-color-theme.json`
+4. Test in Extension Development Host (`F5`)
+5. Update `CHANGELOG.md`
+6. Commit (`git commit -m 'feat: amazing change'`)
+7. Push and open a Pull Request
+
+### Theme Development Tips
+- **Developer: Inspect Editor Tokens and Scopes** (`Ctrl+Shift+Alt+I`) to find TextMate scopes
+- Modify `workbench.colorCustomizations` live in Settings to prototype
+- **Developer: Generate Color Theme from Current Settings** to export
+- Test with multiple languages and file types
+
+---
+
+## Credits
+
+| Role | Author |
+|------|--------|
+| **Original Theme Creator** | [Ustym Ukhman](https://github.com/UstymUkhman) — [UstymUkhman/matrix-theme](https://github.com/UstymUkhman/matrix-theme) |
+| **Fork Maintainer & v1.1.0 Rewrite** | [Take-Tree-Organization](https://github.com/Take-Tree-Organization) — Personal fork for modern VS Code |
+| **Inspiration** | *The Matrix* (1999) — Warner Bros. / Wachowskis |
+
+**Preview images** (`project.jpg`, `languages.jpg`, `icon.png`) originate from the original fork by Ustym Ukhman and are preserved as a tribute to the theme's heritage.
+
+---
+
+## License
+
+[MIT License](LICENSE) — Copyright (c) 2020-2024 Ustym Ukhman (original), 2026 Take-Tree-Organization (fork)
+
+---
+
+## Links
+
+- **Repository**: [github.com/Take-Tree-Organization/matrix-theme](https://github.com/Take-Tree-Organization/matrix-theme)
+- **Issues**: [Report a bug / Request a feature](https://github.com/Take-Tree-Organization/matrix-theme/issues)
+- **Changelog**: [CHANGELOG.md](CHANGELOG.md)
+- **Original Repo**: [github.com/UstymUkhman/matrix-theme](https://github.com/UstymUkhman/matrix-theme)
+- **Issue notifying original author**: [#5](https://github.com/UstymUkhman/matrix-theme/issues/5)
+- **Discord Webhook Bot**: [ByteStalker00/github-discord-webhook](https://github.com/ByteStalker00/github-discord-webhook) — Org activity → Discord
