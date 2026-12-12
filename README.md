@@ -135,12 +135,12 @@ Override colors in `settings.json`:
 | **JSON / JSONC** | ✅ Complete | Nested keys (8 levels) |
 | **Markdown / MDX** | ✅ Complete | Headings, code, tables, links, blockquotes, separators |
 | **Shell (Bash, PowerShell, Fish)** | ✅ Complete | Commands, variables, pipes, keywords |
-| **SQL** | ⚡ Complete | Keywords, functions, data types |
-| **Dockerfile** | ⚡ Complete | Instructions, args/env, strings |
-| **YAML** | ⚡ Complete | Keys, anchors/aliases, strings |
-| **TOML** | ⚡ Complete | Tables, arrays, keys |
-| **GraphQL** | ⚡ Complete | Types, queries/mutations, fields, directives |
-| **Protobuf** | 🟢 Complete | Messages/services, fields, keywords |
+| **SQL** | ✅ Complete | Keywords, functions, data types |
+| **Dockerfile** | ✅ Complete | Instructions, args/env, strings |
+| **YAML** | ✅ Complete | Keys, anchors/aliases, strings |
+| **TOML** | ✅ Complete | Tables, arrays, keys |
+| **GraphQL** | ✅ Complete | Types, queries/mutations, fields, directives |
+| **Protobuf** | ✅ Complete | Messages/services, fields, keywords |
 
 ---
 
