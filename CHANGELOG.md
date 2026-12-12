@@ -6,6 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ---
 
+## [1.1.1] - 2026-12-12
+
+### Added
+- **Extension Dependencies** — Recommended companion icon themes in `package.json`:
+  - `PKief.material-icon-theme` — Material Design icons for files/folders
+  - `AtomMaterial.a-file-icon-vscode` — A File Icon theme (alternative)
+
+### Changed
+- Updated `extensionDependencies` in `package.json` to recommend Material icon themes for optimal Matrix aesthetic
+
+---
+
 ## [1.0.0] - 2026-12-11
 
 ### 🎉 Major Release — Complete Theme Overhaul

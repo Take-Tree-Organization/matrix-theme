@@ -52,16 +52,20 @@
 		"url": "https://github.com/Take-Tree-Organization/matrix-theme/issues",
 		"email": "ustym.ukhman@gmail.com"
 	},
-	"contributes": {
-		"themes": [
-			{
-				"label": "Matrix",
-				"uiTheme": "vs-dark",
-				"path": "./themes/Matrix-color-theme.json"
-			}
-		]
-	},
-	"__metadata": {
+  "contributes": {
+    "themes": [
+      {
+        "label": "Matrix",
+        "uiTheme": "vs-dark",
+        "path": "./themes/Matrix-color-theme.json"
+      }
+    ]
+  },
+  "extensionDependencies": [
+    "PKief.material-icon-theme",
+    "AtomMaterial.a-file-icon-vscode"
+  ],
+  "__metadata": {
 		"installedTimestamp": 1797029785745,
 		"targetPlatform": "undefined",
 		"size": 1414094
