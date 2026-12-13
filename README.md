@@ -11,18 +11,19 @@
 
 ## About This Fork
 
-Matrix Theme began as an excellent dark color theme by Ustym Ukhman, capturing the iconic green-on-black terminal aesthetic from *The Matrix* (1999). While the original was solid, VS Code 1.80+ introduced entirely new UI surfaces — Modern Tabs, Chat/Copilot integration, Notebooks, Testing Explorer, Profiles, Command Center — that the original didn't cover.
+Matrix Theme began as an excellent dark color theme by Ustym Ukhman, capturing the iconic green-on-black terminal aesthetic from *The Matrix* (1999). While the original was solid, VS Code 1.80+ introduced entirely new UI surfaces — Modern Tabs, Chat/Copilot integration, Notebooks, Testing Explorer, Profiles, Command Center, Agent Sessions — that the original didn't cover.
 
 This fork is a **ground-up rewrite** targeting modern VS Code (1.80+) and AI-first editors (Kilo, Cursor, Copilot):
 
 | Area | Coverage |
 |------|----------|
-| **Workbench** | 687+ color definitions — every modern surface |
-| **Syntax** | 95 tokenColor rules (zero duplicates) + full semantic highlighting |
-| **AI/Chat** | Copilot, Kilo, Cursor, Inline Chat, Interactive Sessions |
+| **Workbench** | 735+ color definitions — every modern surface |
+| **Syntax** | 53 tokenColor rules (zero duplicates) + full semantic highlighting |
+| **AI/Chat** | Copilot, Kilo, Cursor, Inline Chat, Interactive Sessions, Agent Sessions |
 | **Notebooks** | Jupyter & VS Code: cells, toolbars, outputs, status bars |
 | **Testing** | Test Explorer, Peek views, run actions, message colors |
 | **Terminal** | Complete ANSI 16-color palette, Matrix-optimized |
+| **SCM/Graph** | Source Control Graph colors, Git decorations |
 | **Accessibility** | WCAG-compliant contrast, focus indicators, non-opaque selections |
 | **Architecture** | Zero dependencies, zero telemetry, zero network calls — pure JSON |
 | **Background Animation** | Optional Matrix Rain Background extension (separate install) |
@@ -31,8 +32,8 @@ This fork is a **ground-up rewrite** targeting modern VS Code (1.80+) and AI-fir
 
 ## Features
 
-### Complete Workbench Theming (687+ Colors)
-Every VS Code 1.80+ surface is themed: Activity Bar (modern + classic), Side Bar, Editor Groups, Tabs (modern + classic), Terminal, Panels, Status Bar, Command Center, Notifications, Diff/Merge, Search, Profiles, Window borders, Welcome page, Walkthrough.
+### Complete Workbench Theming (735+ Colors)
+Every VS Code 1.148+ surface is themed: Activity Bar (modern + classic), Side Bar, Editor Groups, Tabs (modern + classic), Terminal, Panels, Status Bar, Command Center, Notifications, Diff/Merge, Search, Profiles, Window borders, Welcome page, Walkthrough, **Agent Sessions**, **Source Control Graph**, **Editor Action List**, **Radio buttons**.
 
 ### Semantic Highlighting (Enabled by Default)
 Full `semanticTokenColors` for types, variables, functions, keywords, plus custom mappings for declarations vs calls, readonly variables, and more.
@@ -41,6 +42,7 @@ Full `semanticTokenColors` for types, variables, functions, keywords, plus custo
 - GitHub Copilot Chat (`chat.*`, `chatWidget.*`)
 - Inline Chat diff colors (`inlineChat.*`)
 - Interactive Sessions (`interactiveSession.*`, `interactiveSessionView.*`)
+- **Agent Sessions** (`agents.*`, `agentsPanel.*`, `agentsChatInput.*`, `agentsNewSessionButton.*`, `agentsBadge.*`, `agentsUnreadBadge.*`, `activeSessionView.*`, `inactiveSessionView.*`, `agentsMobileDiff.*`, `agentSessionReadIndicator.*`, `agentSessionSelectedBadge.*`, `agentStatusIndicator.*`, `aiCustomizationManagement.*`)
 - Compatible with **Kilo**, **Cursor**, **VS Code Insiders**, **GitHub Codespaces**
 
 ### Kilo Code AI Assistant Integration (Complete)
@@ -50,7 +52,7 @@ Full `semanticTokenColors` for types, variables, functions, keywords, plus custo
 - **Interactive Sessions**: `interactiveSession.*`, `interactiveSessionView.*` — Full theming
 - **Reasoning/Tool Cards**: State-based colors (running/cyan, done/green, interrupted/orange, error/red)
 - **Code Blocks**: Matrix borders `#00ff4140`, background `#050505`
-- **Kilo Webviews**: All 6 panels (Chat, Diff Viewer, Virtual Diff, Agent Manager, Marketplace, KiloClaw)
+- **Kilo Webviews**: All panels (Chat, Diff Viewer, Virtual Diff, Agent Manager, Marketplace, KiloClaw)
 
 ### Notebook Support
 Jupyter & VS Code notebooks: cells, toolbars, status bars, outputs, scrollbars, symbol highlights.
@@ -61,16 +63,33 @@ Test Explorer, Peek views, run actions, message colors, status icons.
 ### Terminal (Complete ANSI Palette)
 All 16 ANSI colors optimized for Matrix green workflow.
 
+### Source Control & Graph
+Complete Git decorations, SCM provider colors, Source Control Graph with 16 distinct colors for history visualization.
+
 ### Accessibility
 High contrast borders (`contrastBorder`, `contrastActiveBorder`), focus indicators (`focusBorder`, `list.focusOutline`), non-opaque selection colors, properly styled disabled states.
 
 ### Matrix Rain Background (Optional Companion)
-Install the companion **Matrix Rain Background** extension for an authentic film-accurate digital rain animation behind your code:
-- **Stationary glyph grid** with wave-of-illumination model (film-accurate)
-- **Katakana + Latin + Symbols** character set
-- **Exponential decay trails** with wave-of-illumination
-- Configurable speed, density, opacity, color, font size
-- `Ctrl+Shift+P` → **Matrix Rain Background: Toggle**
+Install one of these working extensions for an authentic film-accurate digital rain animation behind your code:
+
+**Option 1: Rain Background** (injects animation into VS Code)
+- `code --install-extension tobe.rain-background`
+- Enable via `Ctrl+Shift+P` → **Rain Background: Enable** and restart VS Code
+- Configure color to `#00ff41` (Matrix green) in settings
+- Note: Shows "corrupted" warning after VS Code updates (harmless)
+
+**Option 2: Matrix Mint** (theme with built-in typing-triggered animation)
+- `code --install-extension Barkerbg001.matrix-mint-vscode`
+- Animation appears automatically when typing continuously for 3 seconds
+- Uses authentic Matrix green `#00ff41` with Katakana + Latin + Symbols
+- Non-intrusive overlay that doesn't interfere with workflow
+
+**Option 3: Code Screensaver** (full-screen overlay)
+- `code --install-extension rich-1e.code-screensaver`
+- Run `Ctrl+Shift+P` → **Matrix Overlay: Start** for full-screen rain
+- Press `ESC` to exit instantly
+
+> The previously referenced `take-tree-organization.matrix-rain-background` extension is not yet published. Use one of the above alternatives for Matrix rain animation.
 
 ---
 
@@ -85,7 +104,7 @@ Install the companion **Matrix Rain Background** extension for an authentic film
 
 ### From VSIX (Manual)
 ```bash
-code --install-extension matrix-theme-1.2.0.vsix
+code --install-extension matrix-theme-1.2.1.vsix
 ```
 
 ### From Source (Development)
@@ -94,14 +113,26 @@ git clone https://github.com/Take-Tree-Organization/matrix-theme.git
 cd matrix-theme
 npm install -g @vscode/vsce
 vsce package
-code --install-extension matrix-theme-1.2.0.vsix
+code --install-extension matrix-theme-1.2.1.vsix
 ```
 
 ### Companion: Matrix Rain Background (Optional)
+**Option 1: Rain Background** (injects animation into VS Code)
 ```bash
-code --install-extension take-tree-organization.matrix-rain-background
+code --install-extension tobe.rain-background
 ```
-Then enable via `Ctrl+Shift+P` → **Matrix Rain Background: Enable** and restart VS Code.
+Then enable via `Ctrl+Shift+P` → **Rain Background: Enable** and restart VS Code. Configure color to `#00ff41` in settings.
+
+**Option 2: Matrix Mint** (theme with built-in typing-triggered animation)
+```bash
+code --install-extension Barkerbg001.matrix-mint-vscode
+```
+
+**Option 3: Code Screensaver** (full-screen overlay)
+```bash
+code --install-extension rich-1e.code-screensaver
+```
+Then run `Ctrl+Shift+P` → **Matrix Overlay: Start**.
 
 ---
 
@@ -170,7 +201,7 @@ Override colors in `settings.json`:
 
 ## Requirements
 
-- **Visual Studio Code** ≥ 1.80.0
+- **Visual Studio Code** ≥ 1.80.0 (tested on 1.148.0)
 - **Kilo** / **Cursor** / **VS Code Insiders** / **GitHub Codespaces** — fully compatible
 
 ---
@@ -195,7 +226,7 @@ Open in VS Code → Press `F5` → New window loads with theme active.
 ### Package
 ```bash
 vsce package
-# Creates matrix-theme-1.2.0.vsix
+# Creates matrix-theme-1.2.1.vsix
 ```
 
 ### Lint
@@ -218,13 +249,13 @@ vsce publish
 matrix-theme/
 ├── .vscode/
 │   └── launch.json          # Extension development launch config
+├── .vscodeignore            # Files excluded from .vsix
 ├── images/
 │   ├── icon.png             # Marketplace icon (128×128)
 │   ├── project.jpg          # Editor preview (from original fork)
 │   └── languages.jpg        # Multi-language preview (from original fork)
 ├── themes/
-│   └── Matrix-color-theme.json  # Complete theme definition (687 colors + 95 rules)
-├── .vscodeignore            # Files excluded from .vsix
+│   └── Matrix-color-theme.json  # Complete theme definition (735 colors + 53 rules)
 ├── CHANGELOG.md             # Version history (Keep a Changelog format)
 ├── LICENSE                  # MIT License
 ├── package.json             # Extension manifest
@@ -323,4 +354,7 @@ matrix-theme/
 - **Original Repo**: [github.com/UstymUkhman/matrix-theme](https://github.com/UstymUkhman/matrix-theme)
 - **Issue notifying original author**: [#5](https://github.com/UstymUkhman/matrix-theme/issues/5)
 - **Discord Webhook Bot**: [ByteStalker00/github-discord-webhook](https://github.com/ByteStalker00/github-discord-webhook) — Org activity → Discord
-- **Matrix Rain Background**: [Take-Tree-Organization/matrix-rain-background](https://github.com/Take-Tree-Organization/matrix-rain-background) — Authentic film-accurate rain animation
+- **Matrix Rain Background Alternatives**: 
+  - [tobe.rain-background](https://marketplace.visualstudio.com/items?itemName=tobe.rain-background)
+  - [Barkerbg001.matrix-mint-vscode](https://marketplace.visualstudio.com/items?itemName=Barkerbg001.matrix-mint-vscode)
+  - [rich-1e.code-screensaver](https://marketplace.visualstudio.com/items?itemName=rich-1e.code-screensaver)

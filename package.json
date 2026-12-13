@@ -1,11 +1,11 @@
 {
 	"name": "matrix-theme",
 	"displayName": "Matrix Theme",
-	"description": "A Visual Studio Code color theme inspired by \"The Matrix\" film — phosphorescent green #00ff41, 6-level bracket rainbow, 687+ workbench colors, 95 tokenColor rules, semantic highlighting, complete Kilo Code AI integration (yellow #faf74f, blue #007fd4), notebooks, testing, WCAG accessible. Zero deps. v1.2.0",
+	"description": "A Visual Studio Code color theme inspired by \"The Matrix\" film — phosphorescent green #00ff41, 6-level bracket rainbow, 735+ workbench colors, 53 tokenColor rules, semantic highlighting, complete Kilo Code AI integration (yellow #faf74f, blue #007fd4), Agent Sessions, Source Control Graph, notebooks, testing, WCAG accessible. Zero deps. v1.2.1",
 	"homepage": "https://github.com/Take-Tree-Organization/matrix-theme#readme",
 	"publisher": "Take-Tree-Organization",
 	"icon": "images/icon.png",
-	"version": "1.2.0",
+	"version": "1.2.1",
 	"license": "MIT",
 	"categories": [
 		"Themes"
@@ -32,7 +32,9 @@
 		"testing",
 		"accessibility",
 		"wcag",
-		"vs-code"
+		"vs-code",
+		"agent-sessions",
+		"source-control-graph"
 	],
 	"engines": {
 		"vscode": "^1.80.0"
@@ -59,22 +61,26 @@
 		"url": "https://github.com/Take-Tree-Organization/matrix-theme/issues",
 		"email": "ustym.ukhman@gmail.com"
 	},
-  "contributes": {
-    "themes": [
-      {
-        "label": "Matrix",
-        "uiTheme": "vs-dark",
-        "path": "./themes/Matrix-color-theme.json"
-      }
-    ]
-  },
-  "extensionDependencies": [
-    "PKief.material-icon-theme",
-    "AtomMaterial.a-file-icon-vscode"
-  ],
-  "__metadata": {
-		"installedTimestamp": 1797029785745,
-		"targetPlatform": "undefined",
-		"size": 1414094
-	}
+	"contributes": {
+		"themes": [
+			{
+				"label": "Matrix",
+				"uiTheme": "vs-dark",
+				"path": "./themes/Matrix-color-theme.json"
+			}
+		],
+		"commands": [
+			{
+				"command": "matrixTheme.showRain",
+				"title": "Show Matrix Rain"
+			}
+		]
+	},
+	"extensionDependencies": [
+		"PKief.material-icon-theme",
+		"AtomMaterial.a-file-icon-vscode"
+	],
+	"activationEvents": [
+		"onCommand:matrixTheme.showRain"
+	],
 }
