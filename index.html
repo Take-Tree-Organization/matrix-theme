@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Matrix Theme - Code Rain</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #050505;
+      overflow: hidden;
+    }
+    canvas {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="matrix-canvas"></canvas>
+  <script src="matrix-rain.js"></script>
+  <script>
+    const vscode = acquireVsCodeApi();
+
+    window.addEventListener("load", () => {
+      vscode.postMessage({
+        command: "updateSize",
+        width: window.innerWidth,
+        height: window.innerHeight
+      });
+    });
+
+    window.addEventListener("resize", () => {
+      vscode.postMessage({
+        command: "updateSize",
+        width: window.innerWidth,
+        height: window.innerHeight
+      });
+    });
+  </script>
+</body>
+</html>
